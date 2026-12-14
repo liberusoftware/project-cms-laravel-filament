@@ -19,7 +19,7 @@ jobs:
   publish:
     if: github.repository_owner == 'liberusoftware' && !github.event.repository.private
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 180
     environment: packagist
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
