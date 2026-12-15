@@ -333,7 +333,11 @@
         "psr-4": {
             "App\\": "app/",
             "Database\\Factories\\": "database/factories/",
-            "Database\\Seeders\\": "database/seeders/"
+            "Database\\Seeders\\": "database/seeders/",
+            "Liberu\\Cms\\Audit\\": "modules/cms-audit/src/",
+            "Liberu\\Cms\\ContentTypes\\": "modules/cms-content-types/src/",
+            "Liberu\\Cms\\Hello\\": "modules/cms-hello/src/",
+            "Liberu\\Cms\\Media\\": "modules/cms-media/src/"
         }
     },
     "autoload-dev": {
