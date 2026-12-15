@@ -17,11 +17,11 @@
   },
   "liberusoftware/module-cms-accessibility-assistant-filament": {
     "path": "modules/module-cms-accessibility-assistant-filament",
-    "reference": "a1feec3091246039f13edf8eaa58514f0ad393c8",
+    "reference": "d4a938ff50e680bd830189f69170f6150b792837",
     "repository": "https://github.com/liberusoftware/module-cms-accessibility-assistant-filament",
-    "source_signature": "d3afbb9b85b237a633363086250fc97209bed21a5fa7b77bdd1fb6902bb4bfff",
-    "source_tree": "732a735424dd8713e24f3117942b85786720e8b3",
-    "version": "0.1.0"
+    "source_signature": "d22d8f1cdca861f906988d48a3a89643e5d191447cfd7d8c196688190d044de6",
+    "source_tree": "15d989e0485592d48a6e979cf8b7fef758180d65",
+    "version": "0.1.1"
   },
   "liberusoftware/module-cms-accessibility-assistant-livewire": {
     "path": "modules/module-cms-accessibility-assistant-livewire",
@@ -41,11 +41,11 @@
   },
   "liberusoftware/module-cms-analytics-integration": {
     "path": "modules/module-cms-analytics-integration",
-    "reference": "d7e7386de9b9247d61079c95a7f25034e7047275",
+    "reference": "61201abdf0883063beda1c7aa7c85b8fd4a40867",
     "repository": "https://github.com/liberusoftware/module-cms-analytics-integration",
-    "source_signature": "38592712f00bae6261b734cfc6a2e9f04a5a8ac37383e77c56e3a3cd03d05dc3",
-    "source_tree": "e61b17e957ecd86a93deb5533f64b5de7d549e7e",
-    "version": "0.1.0"
+    "source_signature": "dbe4ddc8bf0682da3897858cc839ad7100376dd2994321ffed3aeef1df5ba2b3",
+    "source_tree": "e32ca1d3b74c63d9836d3a1152f0ad281ad247c7",
+    "version": "0.1.1"
   },
   "liberusoftware/module-cms-analytics-integration-api": {
     "path": "modules/module-cms-analytics-integration-api",
@@ -89,11 +89,11 @@
   },
   "liberusoftware/module-cms-backup-and-restore": {
     "path": "modules/module-cms-backup-and-restore",
-    "reference": "5b99716cf0c8698a4ea242c6c0701ea416776162",
+    "reference": "ce047c2a3a3e39862da317f81cb8dc17e9130ac3",
     "repository": "https://github.com/liberusoftware/module-cms-backup-and-restore",
-    "source_signature": "1d086d5bbfae8bf81f34a4f809ad88ab6588614603ee9cf70087184ad8ac2862",
-    "source_tree": "1116edaf3d494ed4cafd7578b2371c18cb6c1b8e",
-    "version": "0.1.0"
+    "source_signature": "f0dc8a32dc4aef90355e43640081a62927358bc1028f79bcb03fe35cba7db4a2",
+    "source_tree": "17627d6db665e6c947cbbb0b988f914b7a995459",
+    "version": "0.1.1"
   },
   "liberusoftware/module-cms-backup-and-restore-api": {
     "path": "modules/module-cms-backup-and-restore-api",
@@ -169,11 +169,11 @@
   },
   "liberusoftware/module-cms-cache-and-performance-api": {
     "path": "modules/module-cms-cache-and-performance-api",
-    "reference": "d3ac7f09bb1833fcbcc6409d8eb1e01f66131df9",
+    "reference": "34e9a5b95d485feaf7eef1d5e40ed99172d331f6",
     "repository": "https://github.com/liberusoftware/module-cms-cache-and-performance-api",
-    "source_signature": "b888fcd233cda4034cbdfe65e1648caf5d1735266610fb65c5c884d0600559ac",
-    "source_tree": "a2c59817d669d561d99da49fbc8e26d153b1b63a",
-    "version": "0.1.0"
+    "source_signature": "ad5320b3c91327f020f13731bc059d157ada73ab74433ef22427b6b98bf12ad3",
+    "source_tree": "59824bcd69810e914b9051947d8da0a8b06316a4",
+    "version": "0.1.1"
   },
   "liberusoftware/module-cms-cache-and-performance-filament": {
     "path": "modules/module-cms-cache-and-performance-filament",
@@ -633,11 +633,11 @@
   },
   "liberusoftware/module-cms-contracts": {
     "path": "modules/module-cms-contracts",
-    "reference": "e870e5fc0da0b4396f5564d80239cbf5799e86bc",
+    "reference": "f2515330457fd85168a477a175263a312a1dea2b",
     "repository": "https://github.com/liberusoftware/module-cms-contracts",
-    "source_signature": "9404dcd642136db612132d650a8a300291f455c0d30d27252a869e2766bea933",
-    "source_tree": "1cdaf7cf681da7b1a1c04b36101257afcaadba08",
-    "version": "0.1.1"
+    "source_signature": "bbe35706cd2b3f6a4828c44d05643bc8775a25c4d38dd9ee03ac638eaa9ba6eb",
+    "source_tree": "e2902fd399e3f15472749e7297129b7ae4436e37",
+    "version": "0.1.2"
   },
   "liberusoftware/module-cms-copilot-api": {
     "path": "modules/module-cms-copilot-api",
@@ -665,11 +665,11 @@
   },
   "liberusoftware/module-cms-core": {
     "path": "modules/module-cms-core",
-    "reference": "7787fcec9a6ee88d86b8ca0b181ac265487d0c48",
+    "reference": "efc91717eb0ec9335f55d383865c71a7d70bc749",
     "repository": "https://github.com/liberusoftware/module-cms-core",
-    "source_signature": "694366bd9f131d8019a8c8d196759d2e875aedcab8bb74cb1a78571b6642e901",
-    "source_tree": "cbc46fba03650207a4dd02408dc2439c87ae39fd",
-    "version": "0.1.1"
+    "source_signature": "c28a7289d143c5a9a0be21e4e985b22327fc0d74f8737260874e4181fab01a73",
+    "source_tree": "ece8d3f7bff99af03d05ded28491a77f18166547",
+    "version": "0.1.2"
   },
   "liberusoftware/module-cms-core-api": {
     "path": "modules/module-cms-core-api",
@@ -1761,11 +1761,11 @@
   },
   "liberusoftware/module-cms-site-factory-api": {
     "path": "modules/module-cms-site-factory-api",
-    "reference": "b6d1be1da4879353aea2709b2e60b03e9b3b9bce",
+    "reference": "d833ada52d51cb8beb5535285ff9b57f6aa7b2df",
     "repository": "https://github.com/liberusoftware/module-cms-site-factory-api",
-    "source_signature": "7f870e87ca2096bdae59679ef1c551c040e7b3b9f01f6384b21b23fe37b3f4fd",
-    "source_tree": "447d7575a43e40d6e47f2540c0d027d827cf5bbd",
-    "version": "0.1.1"
+    "source_signature": "a4e082f479e70eaf4db1b7496c2a5bb6addc30b8a0ab00af41de7583cc402906",
+    "source_tree": "52aa479f68a8cb7395f3645b0cf672e24ffe918d",
+    "version": "0.1.2"
   },
   "liberusoftware/module-cms-site-factory-filament": {
     "path": "modules/module-cms-site-factory-filament",
@@ -2257,18 +2257,18 @@
   },
   "liberusoftware/tenancy": {
     "path": "modules/tenancy",
-    "reference": "4807f3e7a00aeb447c67993ed46598475de2cc9e",
+    "reference": "94c27b7cb634515c17fccdf926cdcc5ba90c77b3",
     "repository": "https://github.com/liberusoftware/module-tenancy",
-    "source_signature": "e2c144e59e392ace248cc59e6286252e541e83438928d4a458c14e32795e3202",
-    "source_tree": "9b1217b4d0159a045fd0e0a0e96c78f38ca8c3db",
-    "version": "1.3.1"
+    "source_signature": "5cae0a1eacd9c1f958560e5395f404a26cb8df1b0bbde8f4f957fe2b49789a1a",
+    "source_tree": "934fefd3b881ce7d79a91645e298109510664a95",
+    "version": "1.3.2"
   },
   "liberusoftware/users-roles": {
     "path": "modules/users-roles",
-    "reference": "6040ce61d58f32c5879adf7fd8b90beaead73264",
+    "reference": "b98de2abbd3e8409b32fde651d336837cc6e8d3f",
     "repository": "https://github.com/liberusoftware/module-users-roles",
-    "source_signature": "366571dec9b73e767638e72f564a9cc52b22918b9108233b9f483936e99f99df",
-    "source_tree": "1895cf869d0122400957288cd8fc2696fb3e9f17",
-    "version": "1.1.1"
+    "source_signature": "150ee4a70779bd922dae9a969cbe42d61f252f09d9840577a92face06cdb33a7",
+    "source_tree": "c6ae868a15f67e2e93ebfe980b45034254726681",
+    "version": "1.1.2"
   }
 }
