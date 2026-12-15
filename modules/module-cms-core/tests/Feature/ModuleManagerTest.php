@@ -9,63 +9,67 @@ use Liberu\Cms\Core\Module\ArrayModuleStateRepository;
 use Liberu\Cms\Core\Module\ModuleManager;
 use Liberu\Cms\Core\Module\ModuleRegistry;
 
-function fakeModule(string $key, array $dependencies = [], bool $foundational = false): ModuleInterface
-{
-    return new class($key, $dependencies, $foundational) extends AbstractModule
+if (! function_exists('fakeModule')) {
+    function fakeModule(string $key, array $dependencies = [], bool $foundational = false): ModuleInterface
     {
-        public function __construct(
-            private readonly string $moduleKey,
-            private readonly array $moduleDependencies,
-            private readonly bool $moduleFoundational,
-        ) {}
-
-        public function key(): string
+        return new class($key, $dependencies, $foundational) extends AbstractModule
         {
-            return $this->moduleKey;
-        }
+            public function __construct(
+                private readonly string $moduleKey,
+                private readonly array $moduleDependencies,
+                private readonly bool $moduleFoundational,
+            ) {}
 
-        public function name(): string
-        {
-            return ucfirst($this->moduleKey);
-        }
+            public function key(): string
+            {
+                return $this->moduleKey;
+            }
 
-        public function version(): string
-        {
-            return '1.0.0';
-        }
+            public function name(): string
+            {
+                return ucfirst($this->moduleKey);
+            }
 
-        public function dependencies(): array
-        {
-            return $this->moduleDependencies;
-        }
+            public function version(): string
+            {
+                return '1.0.0';
+            }
 
-        public function isFoundational(): bool
-        {
-            return $this->moduleFoundational;
-        }
-    };
+            public function dependencies(): array
+            {
+                return $this->moduleDependencies;
+            }
+
+            public function isFoundational(): bool
+            {
+                return $this->moduleFoundational;
+            }
+        };
+    }
 }
 
 /**
  * @param  array<int, ModuleInterface>  $modules
  * @param  array<string, bool>  $state
  */
-function makeManager(array $modules, array $state = [], bool $enabledByDefault = true, array $forcedDisabled = []): array
-{
-    $registry = new ModuleRegistry();
+if (! function_exists('makeManager')) {
+    function makeManager(array $modules, array $state = [], bool $enabledByDefault = true, array $forcedDisabled = []): array
+    {
+        $registry = new ModuleRegistry;
 
-    foreach ($modules as $module) {
-        $registry->register($module);
+        foreach ($modules as $module) {
+            $registry->register($module);
+        }
+
+        $manager = new ModuleManager(
+            registry: $registry,
+            state: new ArrayModuleStateRepository($state),
+            enabledByDefault: $enabledByDefault,
+            forcedDisabled: $forcedDisabled,
+        );
+
+        return [$manager, $registry];
     }
-
-    $manager = new ModuleManager(
-        registry: $registry,
-        state: new ArrayModuleStateRepository($state),
-        enabledByDefault: $enabledByDefault,
-        forcedDisabled: $forcedDisabled,
-    );
-
-    return [$manager, $registry];
 }
 
 it('reports unknown modules as disabled', function (): void {
