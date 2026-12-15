@@ -9,27 +9,25 @@ use Illuminate\Support\Facades\File;
  * generator intentionally updates the root composer manifest, so the test
  * must not point it at the application checkout.
  */
-if (! function_exists('withTemporaryModuleBase')) {
-    function withTemporaryModuleBase(callable $callback): void
-    {
-        $originalBase = app()->basePath();
-        $temporaryBase = sys_get_temp_dir().'/cms-module-generator-'.bin2hex(random_bytes(8));
+function withTemporaryModuleBase(callable $callback): void
+{
+    $originalBase = app()->basePath();
+    $temporaryBase = sys_get_temp_dir().'/cms-module-generator-'.bin2hex(random_bytes(8));
 
-        File::makeDirectory("{$temporaryBase}/modules", 0755, true);
-        File::put("{$temporaryBase}/composer.json", json_encode([
-            'require' => [
-                'liberusoftware/module-cms-core' => '^0.1',
-            ],
-        ], JSON_THROW_ON_ERROR));
+    File::makeDirectory("{$temporaryBase}/modules", 0755, true);
+    File::put("{$temporaryBase}/composer.json", json_encode([
+        'require' => [
+            'liberusoftware/module-cms-core' => '^0.1',
+        ],
+    ], JSON_THROW_ON_ERROR));
 
-        app()->setBasePath($temporaryBase);
+    app()->setBasePath($temporaryBase);
 
-        try {
-            $callback($temporaryBase);
-        } finally {
-            app()->setBasePath($originalBase);
-            File::deleteDirectory($temporaryBase);
-        }
+    try {
+        $callback($temporaryBase);
+    } finally {
+        app()->setBasePath($originalBase);
+        File::deleteDirectory($temporaryBase);
     }
 }
 

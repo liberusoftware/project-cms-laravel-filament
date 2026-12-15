@@ -2,9 +2,6 @@
 
 declare(strict_types=1);
 
-namespace Liberu\Cms\Core\Tests\Feature;
-
-use InvalidArgumentException;
 use Liberu\Cms\Contracts\Hooks\Filter;
 use Liberu\Cms\Core\Hooks\HookBus;
 
@@ -74,7 +71,7 @@ it('applies callbacks in ascending priority order, ties by registration order', 
     $bus->listen(TestStringFilter::class, fn (TestStringFilter $f): string => $f->value .= 'second');
     $bus->listen(TestStringFilter::class, fn (TestStringFilter $f): string => $f->value .= 'fourth', 10);
 
-    expect($bus->apply(new TestStringFilter)->value)->toBe('firstsecondthirdfourth');
+    expect($bus->apply(new TestStringFilter())->value)->toBe('firstsecondthirdfourth');
 });
 
 it('only runs callbacks registered for the applied filter class', function (): void {
@@ -102,6 +99,6 @@ it('throws when a registered callback cannot be resolved to something callable',
     $bus = new HookBus(app());
     $bus->listen(TestStringFilter::class, [AppendMethodHook::class, 'missingMethod']);
 
-    expect(fn (): Filter => $bus->apply(new TestStringFilter))
+    expect(fn (): Filter => $bus->apply(new TestStringFilter()))
         ->toThrow(InvalidArgumentException::class);
 });
