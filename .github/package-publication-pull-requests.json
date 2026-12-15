@@ -1,11 +1,1 @@
-{
-  "liberusoftware/module-cms-core": {
-    "branch": "sync/project-cms-laravel-filament/v0.1.1-713f4fcd1943",
-    "path": "modules/cms-core",
-    "repository": "https://github.com/liberusoftware/module-cms-core",
-    "source_signature": "713f4fcd19433cc059a6c378994b8cdefb1e44a0caf6f08eac11d6c5e266e34b",
-    "source_tree": "5ba61295b339e1d930e7bd2fe461a070ea5eaf50",
-    "url": "https://github.com/liberusoftware/module-cms-core/pull/6",
-    "version": "0.1.1"
-  }
-}
+{}

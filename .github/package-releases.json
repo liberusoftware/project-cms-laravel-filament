@@ -663,6 +663,14 @@
     "source_tree": "7f1433cd00271609178cbeb2c0af86770acfdd7e",
     "version": "0.1.1"
   },
+  "liberusoftware/module-cms-core": {
+    "path": "modules/module-cms-core",
+    "reference": "7787fcec9a6ee88d86b8ca0b181ac265487d0c48",
+    "repository": "https://github.com/liberusoftware/module-cms-core",
+    "source_signature": "694366bd9f131d8019a8c8d196759d2e875aedcab8bb74cb1a78571b6642e901",
+    "source_tree": "cbc46fba03650207a4dd02408dc2439c87ae39fd",
+    "version": "0.1.1"
+  },
   "liberusoftware/module-cms-core-api": {
     "path": "modules/module-cms-core-api",
     "reference": "ca92a98beeecd91d6352a56da4d9fd1fae904219",
