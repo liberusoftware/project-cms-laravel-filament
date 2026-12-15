@@ -2,6 +2,9 @@
 
 declare(strict_types=1);
 
+namespace Tests\Unit\Cms;
+
+use InvalidArgumentException;
 use Liberu\Cms\Contracts\Hooks\Filter;
 use Liberu\Cms\Core\Hooks\HookBus;
 
