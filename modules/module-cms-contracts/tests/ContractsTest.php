@@ -26,24 +26,24 @@ use Liberu\Cms\Contracts\Media\MediaItemInterface;
 use Liberu\Cms\Contracts\Search\SearchResult;
 use Liberu\Cms\Contracts\Seo\SitemapUrl;
 
-it('qualifies only the declared permissions and exposes the editorial lifecycle', function () {
+it('qualifies only the declared permissions and exposes the editorial lifecycle', function (): void {
     expect((new PermissionGroup('pages', 'Pages', AccessScope::Content, ['view', 'publish']))->permissions())->toBe(['pages.view', 'pages.publish'])
         ->and((new PermissionGroup('empty', 'Empty', AccessScope::Module, []))->permissions())->toBe([])
         ->and(WorkflowState::options())->toBe(['draft' => 'Draft', 'review' => 'Review', 'published' => 'Published', 'archived' => 'Archived']);
 });
 
-it('keeps dashboard and field factories lazy until their consumer evaluates them', function () {
+it('keeps dashboard and field factories lazy until their consumer evaluates them', function (): void {
     $calls = 0;
-    $stat = new DashboardStat('Pages', function () use (&$calls) {
+    $stat = new DashboardStat('Pages', function () use (&$calls): int {
         return ++$calls;
     }, 'document', 'success');
     expect($calls)->toBe(0)->and(($stat->value)())->toBe(1)->and($stat->label)->toBe('Pages');
-    $field = new FieldTypeDefinition('text', 'Text', fn (string $path, array $options) => (object) ['path' => $path, 'options' => $options], fn (mixed $value) => is_string($value));
+    $field = new FieldTypeDefinition('text', 'Text', fn (string $path, array $options): stdClass => (object) ['path' => $path, 'options' => $options], fn (mixed $value): bool => is_string($value));
     expect(($field->component)('data.title', ['one'])->path)->toBe('data.title')
         ->and(($field->matches)('Title'))->toBeTrue()->and(($field->matches)(123))->toBeFalse();
 });
 
-it('preserves API delivery search and sitemap descriptors', function () {
+it('preserves API delivery search and sitemap descriptors', function (): void {
     $endpoint = new ApiEndpoint('pages', stdClass::class, 'index', 'pages.index');
     $search = new SearchResult('page', '42', 'Welcome', 'welcome');
     $modified = new DateTimeImmutable('2026-01-01');
@@ -53,10 +53,10 @@ it('preserves API delivery search and sitemap descriptors', function () {
         ->and($url->lastModified)->toBe($modified)->and($url->priority)->toBe(0.8);
 });
 
-it('lets extension filters change their payload while preserving their routing context', function () {
-    $component = new stdClass();
+it('lets extension filters change their payload while preserving their routing context', function (): void {
+    $component = new stdClass;
     $form = new AdminFormSchemaFilter([$component], 'pages');
-    $form->components[] = new stdClass();
+    $form->components[] = new stdClass;
     $api = new ApiResourceFilter(['title' => 'Original'], $component);
     $api->data['title'] = 'Extended';
     $block = new BlockRenderFilter('<p>Text</p>', 'text', ['text' => 'Text']);
@@ -70,22 +70,22 @@ it('lets extension filters change their payload while preserving their routing c
         ->and($filter->name())->toBe('pages.published')->and($query->toSql())->toContain('"published" = ?');
 });
 
-it('exposes stable extension event identities and immutable payloads', function (Closure $factory, string $name, string $property, mixed $value) {
+it('exposes stable extension event identities and immutable payloads', function (Closure $factory, string $name, string $property, mixed $value): void {
     $event = $factory();
     expect($event->name())->toBe($name)->and($event->$property)->toBe($value)
-        ->and(fn () => $event->$property = $value)->toThrow(Error::class);
+        ->and(fn (): mixed => $event->$property = $value)->toThrow(Error::class);
 })->with([
-    'site' => [fn () => new SiteCreated(42, 'main'), 'core.site.created', 'siteId', 42],
-    'channel' => [fn () => new ChannelCreated('channel-1', 42, 'web'), 'core.channel.created', 'channelId', 'channel-1'],
-    'identity' => [fn () => new ContentIdentityCreated(3, 'page', '9'), 'core.content-identity.created', 'contentId', '9'],
-    'setting' => [fn () => new SettingChanged(4, null, 'branding'), 'core.setting.changed', 'siteId', null],
-    'published' => [fn () => new ContentPublished('page', 9), 'content.published', 'contentId', 9],
-    'state' => [fn () => new ContentStateChanged('page', 9, WorkflowState::Draft, WorkflowState::Review), 'content.state_changed', 'to', WorkflowState::Review],
-    'form' => [fn () => new FormSubmitted('contact', 'submission-1', null, ['name' => 'Jane']), 'forms.submitted', 'data', ['name' => 'Jane']],
-    'theme' => [fn () => new ThemeActivated('modern', 'classic'), 'theme.activated', 'previousThemeKey', 'classic'],
+    'site' => [fn (): SiteCreated => new SiteCreated(42, 'main'), 'core.site.created', 'siteId', 42],
+    'channel' => [fn (): ChannelCreated => new ChannelCreated('channel-1', 42, 'web'), 'core.channel.created', 'channelId', 'channel-1'],
+    'identity' => [fn (): ContentIdentityCreated => new ContentIdentityCreated(3, 'page', '9'), 'core.content-identity.created', 'contentId', '9'],
+    'setting' => [fn (): SettingChanged => new SettingChanged(4, null, 'branding'), 'core.setting.changed', 'siteId', null],
+    'published' => [fn (): ContentPublished => new ContentPublished('page', 9), 'content.published', 'contentId', 9],
+    'state' => [fn (): ContentStateChanged => new ContentStateChanged('page', 9, WorkflowState::Draft, WorkflowState::Review), 'content.state_changed', 'to', WorkflowState::Review],
+    'form' => [fn (): FormSubmitted => new FormSubmitted('contact', 'submission-1', null, ['name' => 'Jane']), 'forms.submitted', 'data', ['name' => 'Jane']],
+    'theme' => [fn (): ThemeActivated => new ThemeActivated('modern', 'classic'), 'theme.activated', 'previousThemeKey', 'classic'],
 ]);
 
-it('retains the uploaded media contract without importing a concrete media model', function () {
+it('retains the uploaded media contract without importing a concrete media model', function (): void {
     $media = Mockery::mock(MediaItemInterface::class);
     $event = new MediaUploaded($media);
     expect($event->name())->toBe('media.uploaded')->and($event->media)->toBe($media);

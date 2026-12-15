@@ -12,11 +12,11 @@ use Liberu\Foundation\UsersRoles\Models\User;
 use Liberu\Foundation\UsersRoles\Policies\UserPolicy;
 use Liberu\Foundation\UsersRoles\UsersRolesServiceProvider;
 
-it('loads migrations via DatabaseServiceProvider and registers UserPolicy via UsersRolesServiceProvider', function () {
+it('loads migrations via DatabaseServiceProvider and registers UserPolicy via UsersRolesServiceProvider', function (): void {
     $dbProvider = new DatabaseServiceProvider(app());
     $dbProvider->boot();
 
-    $customUserClass = new class() extends AuthUser {};
+    $customUserClass = new class extends AuthUser {};
     config()->set('auth.providers.users.model', $customUserClass::class);
 
     $provider = new UsersRolesServiceProvider(app());
@@ -25,7 +25,7 @@ it('loads migrations via DatabaseServiceProvider and registers UserPolicy via Us
     expect(Gate::getPolicyFor($customUserClass::class))->toBeInstanceOf(UserPolicy::class);
 });
 
-it('builds user attributes and unverified state with UserFactory', function () {
+it('builds user attributes and unverified state with UserFactory', function (): void {
     config()->set('auth.providers.users.model', User::class);
 
     $factory = UserFactory::new();
@@ -41,10 +41,10 @@ it('builds user attributes and unverified state with UserFactory', function () {
         ->and($unverified->email_verified_at)->toBeNull();
 });
 
-it('delegates all UserPolicy abilities to user permissions', function () {
-    $policy = new UserPolicy();
+it('delegates all UserPolicy abilities to user permissions', function (): void {
+    $policy = new UserPolicy;
 
-    $allowed = new class() extends AuthUser
+    $allowed = new class extends AuthUser
     {
         public array $checked = [];
 
@@ -78,18 +78,18 @@ it('delegates all UserPolicy abilities to user permissions', function () {
     expect($allowed->checked)->toBe(array_values($methods));
 });
 
-it('checks roles across teams via HasUserRoles and UserRoleLookup', function () {
+it('checks roles across teams via HasUserRoles and UserRoleLookup', function (): void {
     config()->set([
         'permission.table_names.roles' => 'coverage_roles',
         'permission.table_names.model_has_roles' => 'coverage_model_has_roles',
     ]);
 
-    Schema::create('coverage_roles', function (Blueprint $table) {
+    Schema::create('coverage_roles', function (Blueprint $table): void {
         $table->id();
         $table->string('name');
     });
 
-    Schema::create('coverage_model_has_roles', function (Blueprint $table) {
+    Schema::create('coverage_model_has_roles', function (Blueprint $table): void {
         $table->unsignedBigInteger('role_id');
         $table->string('model_type');
         $table->unsignedBigInteger('model_id');
@@ -97,7 +97,7 @@ it('checks roles across teams via HasUserRoles and UserRoleLookup', function () 
 
     $roleId = app('db')->table('coverage_roles')->insertGetId(['name' => 'super_admin']);
 
-    $user = (new User())->forceFill(['id' => 99]);
+    $user = (new User)->forceFill(['id' => 99]);
 
     expect($user->isSuperAdmin())->toBeFalse();
 

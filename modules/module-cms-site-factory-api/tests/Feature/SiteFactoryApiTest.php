@@ -10,7 +10,7 @@ use Liberu\Cms\SiteFactory\Services\SiteFactoryService;
 use Liberu\Cms\SiteFactoryApi\Http\SiteFactoryController;
 use Liberu\Cms\SiteFactoryApi\Tests\Tenant;
 
-it('lists templates before matching the numeric site detail route', function () {
+it('lists templates before matching the numeric site detail route', function (): void {
     $this->getJson('/api/v1/cms/site-factory/templates')->assertOk()->assertExactJson(['data' => []]);
     $this->postJson('/api/v1/cms/site-factory/templates', ['key' => 'simple', 'name' => 'Simple'])
         ->assertCreated()->assertJsonPath('data.configuration', []);
@@ -19,7 +19,7 @@ it('lists templates before matching the numeric site detail route', function () 
     $this->getJson('/api/v1/cms/site-factory/templates')->assertOk()->assertJsonCount(2, 'data')->assertJsonPath('data.1.key', 'starter');
 });
 
-it('provisions filters updates clones and archives sites by numeric identifier', function () {
+it('provisions filters updates clones and archives sites by numeric identifier', function (): void {
     $this->postJson('/api/v1/cms/site-factory/templates', ['key' => 'starter', 'name' => 'Starter'])->assertCreated();
     $response = $this->postJson('/api/v1/cms/site-factory', ['key' => 'main', 'name' => 'Main', 'template' => 'starter'])->assertCreated()->assertJsonPath('data.status', 'active');
     $id = $response->json('data.id');
@@ -38,7 +38,7 @@ it('provisions filters updates clones and archives sites by numeric identifier',
     expect(Site::find($clone))->toBeNull();
 });
 
-it('maintains lifecycle aliases addressed by the stable site key', function () {
+it('maintains lifecycle aliases addressed by the stable site key', function (): void {
     $this->postJson('/api/v1/cms/site-factory', ['key' => 'source', 'name' => 'Source'])->assertCreated();
     $this->postJson('/api/v1/cms/site-factory/sites/source/clone', ['key' => 'copy', 'name' => 'Copy'])->assertCreated()->assertJsonPath('data.key', 'copy');
     $this->postJson('/api/v1/cms/site-factory/sites/copy/suspend')->assertOk()->assertJsonPath('data.status', 'suspended');
@@ -47,7 +47,7 @@ it('maintains lifecycle aliases addressed by the stable site key', function () {
     $this->getJson('/api/v1/cms/site-factory?filter=copy')->assertOk()->assertJsonPath('meta.total', 0);
 });
 
-it('verifies a provisioned domain only with its verification token', function () {
+it('verifies a provisioned domain only with its verification token', function (): void {
     $this->postJson('/api/v1/cms/site-factory', ['key' => 'domain-site', 'name' => 'Domain site', 'domain' => 'site.example.test'])->assertCreated();
     $domain = SiteDomain::sole();
     $url = '/api/v1/cms/site-factory/domains/'.$domain->id.'/verify';
@@ -57,7 +57,7 @@ it('verifies a provisioned domain only with its verification token', function ()
     $this->postJson($url, ['token' => $domain->verification_token])->assertOk();
 });
 
-it('does not disclose or mutate another tenant site', function () {
+it('does not disclose or mutate another tenant site', function (): void {
     Tenant::create(['id' => 2]);
     $foreign = Site::create(['key' => 'private', 'name' => 'Private', 'team_id' => 2]);
     $this->getJson('/api/v1/cms/site-factory')->assertOk()->assertJsonPath('meta.total', 0);
@@ -68,7 +68,7 @@ it('does not disclose or mutate another tenant site', function () {
     expect(Site::withoutGlobalScopes()->findOrFail($foreign->id)->name)->toBe('Private');
 });
 
-it('requires write abilities and validates provisioning input before creating records', function () {
+it('requires write abilities and validates provisioning input before creating records', function (): void {
     Sanctum::actingAs($this->tenant, ['site-factory:view'], 'sanctum');
     $this->getJson('/api/v1/cms/site-factory/templates')->assertOk();
     $this->postJson('/api/v1/cms/site-factory', ['key' => 'denied', 'name' => 'Denied'])->assertForbidden();
@@ -77,8 +77,8 @@ it('requires write abilities and validates provisioning input before creating re
     expect(Site::count())->toBe(0)->and(SiteTemplate::count())->toBe(0);
 });
 
-it('rejects an invalid custom validation result before provisioning', function () {
-    $request = new class() extends Request
+it('rejects an invalid custom validation result before provisioning', function (): void {
+    $request = new class extends Request
     {
         public function validate(array $rules, ...$params): mixed
         {
@@ -90,7 +90,7 @@ it('rejects an invalid custom validation result before provisioning', function (
     expect(Site::count())->toBe(0);
 });
 
-it('supports projected tenant models when strict missing attribute checks are enabled', function () {
+it('supports projected tenant models when strict missing attribute checks are enabled', function (): void {
     $tenant = Tenant::query()->select('id')->findOrFail($this->tenant->id);
     Sanctum::actingAs($tenant, ['*'], 'sanctum');
     $strict = Model::preventsAccessingMissingAttributes();

@@ -29,7 +29,7 @@ final readonly class BackupAndRestoreService
         $configuredDisk = config('backup-and-restore.default_disk', 'local');
         $disk = is_string($data['disk'] ?? null) ? $data['disk'] : (is_string($configuredDisk) ? $configuredDisk : 'local');
 
-        return BackupArtifact::query()->create(['team_id' => $teamId, 'name' => is_string($data['name'] ?? null) ? trim($data['name']) : $type.' backup', 'artifact_type' => $type, 'status' => 'available', 'disk' => $disk, 'path' => $path, 'size' => is_int($data['size'] ?? null) ? $data['size'] : 0, 'checksum' => is_string($data['checksum'] ?? null) ? $data['checksum'] : null, 'encrypted' => is_bool($data['encrypted'] ?? null) ? $data['encrypted'] : false, 'metadata' => is_array($data['metadata'] ?? null) ? $data['metadata'] : null, 'expires_at' => now()->addDays($retention)]);
+        return BackupArtifact::query()->create(['team_id' => $teamId, 'name' => is_string($data['name'] ?? null) ? trim($data['name']) : $type.' backup', 'artifact_type' => $type, 'status' => 'available', 'disk' => $disk, 'path' => $path, 'size' => is_int($data['size'] ?? null) ? $data['size'] : 0, 'checksum' => is_string($data['checksum'] ?? null) ? $data['checksum'] : null, 'encrypted' => is_bool($data['encrypted'] ?? null) && $data['encrypted'], 'metadata' => is_array($data['metadata'] ?? null) ? $data['metadata'] : null, 'expires_at' => now()->addDays($retention)]);
     }
 
     public function verify(BackupArtifact $artifact): BackupArtifact
@@ -67,7 +67,7 @@ final readonly class BackupAndRestoreService
 
         $types = ['full'];
         if (is_array($data['artifact_types'] ?? null)) {
-            $requested = array_values(array_filter($data['artifact_types'], static fn (mixed $item): bool => is_string($item)));
+            $requested = array_values(array_filter($data['artifact_types'], is_string(...)));
             $types = array_values(array_intersect($requested, self::TYPES));
         }
         $retention = $this->retention($data['retention_days'] ?? null);

@@ -31,22 +31,22 @@ it('covers DatabaseServiceProvider, UsersRolesServiceProvider, UserFactory, HasU
         ->and($user->authorizationType())->toBe($user->getMorphClass())
         ->and($user->isSuperAdmin())->toBeFalse();
 
-    $lookup = new UserRoleLookup();
-    $unsavedUser = new User();
+    $lookup = new UserRoleLookup;
+    $unsavedUser = new User;
     expect($lookup->hasRoleInAnyTeam($unsavedUser, 'admin'))->toBeFalse()
         ->and($lookup->hasRoleInAnyTeam($user, []))->toBeFalse()
         ->and($lookup->hasRoleInAnyTeam($user, 'nonexistent_role'))->toBeFalse();
 
     // UserPolicy delegates all 12 abilities to $authUser->can(...)
-    $policy = new UserPolicy();
-    $grantingUser = new class() extends AuthUser
+    $policy = new UserPolicy;
+    $grantingUser = new class extends AuthUser
     {
         public function can($abilities, $arguments = []): bool
         {
             return true;
         }
     };
-    $denyingUser = new class() extends AuthUser
+    $denyingUser = new class extends AuthUser
     {
         public function can($abilities, $arguments = []): bool
         {

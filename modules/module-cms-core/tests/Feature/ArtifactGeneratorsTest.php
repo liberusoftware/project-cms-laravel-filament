@@ -3,8 +3,8 @@
 use Illuminate\Support\Facades\File;
 use Symfony\Component\Process\Process;
 
-it('generates module artifacts without replacing existing files', function (string $command, string $path, string $marker) {
-    withTemporaryModuleBase(function (string $base) use ($command, $path, $marker) {
+it('generates module artifacts without replacing existing files', function (string $command, string $path, string $marker): void {
+    withTemporaryModuleBase(function (string $base) use ($command, $path, $marker): void {
         $this->artisan($command, ['module' => 'portfolio', 'name' => 'Quote'])->assertFailed();
         $this->artisan('cms:make-module', ['name' => 'Portfolio'])->assertSuccessful();
         $this->artisan($command, ['module' => 'portfolio', 'name' => 'Quote'])->assertSuccessful();
@@ -21,8 +21,8 @@ it('generates module artifacts without replacing existing files', function (stri
     'hook' => ['cms:make-hook', 'src/Hooks/QuoteFilter.php', 'class QuoteFilter'],
 ]);
 
-it('preserves an existing hook listener when only its filter is absent', function () {
-    withTemporaryModuleBase(function (string $base) {
+it('preserves an existing hook listener when only its filter is absent', function (): void {
+    withTemporaryModuleBase(function (string $base): void {
         $this->artisan('cms:make-module', ['name' => 'Portfolio'])->assertSuccessful();
         $listener = $base.'/modules/cms-portfolio/src/Hooks/QuoteListener.php';
         File::ensureDirectoryExists(dirname($listener));

@@ -12,7 +12,7 @@ use Liberu\Cms\Core\Module\ArrayModuleStateRepository;
 use Liberu\Cms\Core\Module\ModuleServiceProvider;
 use Liberu\Cms\Core\Tenant\NullTenantResolver;
 
-it('keeps registered modules inert when disabled and loads their assets when enabled', function (bool $disabled) {
+it('keeps registered modules inert when disabled and loads their assets when enabled', function (bool $disabled): void {
     config(['cms.disabled_modules' => $disabled ? ['fixture', 99] : 'invalid']);
     $directory = sys_get_temp_dir().'/cms-lifecycle-'.bin2hex(random_bytes(8));
     File::ensureDirectoryExists($directory.'/views');
@@ -24,14 +24,14 @@ it('keeps registered modules inert when disabled and loads their assets when ena
     File::put($directory.'/lang/en/messages.php', '<?php return ["title" => "Fixture title"];');
     $provider = new class(app(), $directory) extends ModuleServiceProvider
     {
-        public function __construct($app, private string $directory)
+        public function __construct($app, private readonly string $directory)
         {
             parent::__construct($app);
         }
 
         public function module(): AbstractModule
         {
-            return new class() extends AbstractModule
+            return new class extends AbstractModule
             {
                 public function key(): string
                 {
@@ -83,32 +83,32 @@ it('keeps registered modules inert when disabled and loads their assets when ena
     }
 })->with(['enabled' => [false], 'disabled' => [true]]);
 
-it('registers core owned permissions when a permission backend is supplied', function () {
+it('registers core owned permissions when a permission backend is supplied', function (): void {
     $registrar = Mockery::mock(PermissionRegistrarInterface::class);
-    $registrar->shouldReceive('register')->once()->withArgs(fn ($group) => $group->key === 'core' && $group->permissions() === ['core.view', 'core.create', 'core.update', 'core.delete']);
+    $registrar->shouldReceive('register')->once()->withArgs(fn ($group): bool => $group->key === 'core' && $group->permissions() === ['core.view', 'core.create', 'core.update', 'core.delete']);
     app()->instance(PermissionRegistrarInterface::class, $registrar);
     (new CmsCoreServiceProvider(app()))->boot();
     expect(app(PermissionRegistrarInterface::class))->toBe($registrar);
 });
 
-it('reports unknown modules through the public manager boundary', function () {
+it('reports unknown modules through the public manager boundary', function (): void {
     $manager = app(ModuleManagerInterface::class);
     expect(fn () => $manager->enable('unknown'))->toThrow(ModuleDependencyException::class, 'Unknown module')
         ->and(fn () => $manager->disable('unknown'))->toThrow(ModuleDependencyException::class, 'Unknown module')
         ->and($manager->dependenciesOf('unknown'))->toBe([]);
 });
 
-it('deduplicates dependency declarations and restores forgotten state defaults', function () {
+it('deduplicates dependency declarations and restores forgotten state defaults', function (): void {
     [$manager] = makeManager([fakeModule('base'), fakeModule('child', ['base', 'base'])]);
     expect($manager->dependenciesOf('child'))->toBe(['base']);
     $state = new ArrayModuleStateRepository(['child' => false]);
     $state->forget('child');
     expect($state->isEnabled('child', true))->toBeTrue();
-    $resolver = new NullTenantResolver();
+    $resolver = new NullTenantResolver;
     expect($resolver->tenantModel())->toBeNull()->and($resolver->currentTenantId())->toBeNull();
 });
 
-it('supports a declarative module without custom registration or boot behavior', function () {
+it('supports a declarative module without custom registration or boot behavior', function (): void {
     $provider = new class(app()) extends ModuleServiceProvider
     {
         public function module(): ModuleInterface

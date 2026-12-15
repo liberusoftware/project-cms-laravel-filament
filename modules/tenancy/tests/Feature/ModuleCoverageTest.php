@@ -36,16 +36,16 @@ it('covers TenancyServiceProvider, TenantContext, middleware, listeners, jobs, a
     // TenantContext::forUser with null, model without currentTeam, and model with currentTeam
     expect(TenantContext::forUser(null))->toBeNull();
 
-    $plainUser = new class() extends Authenticatable {};
+    $plainUser = new class extends Authenticatable {};
     expect(TenantContext::forUser($plainUser))->toBeNull();
 
-    $teamModel = new class() extends Model
+    $teamModel = new class extends Model
     {
         protected $guarded = [];
     };
     $teamModel->setAttribute('id', 55);
 
-    $teamUser = new class() extends Authenticatable
+    $teamUser = new class extends Authenticatable
     {
         public function currentTeam(): mixed
         {
@@ -56,7 +56,7 @@ it('covers TenancyServiceProvider, TenantContext, middleware, listeners, jobs, a
     expect(TenantContext::forUser($teamUser))->toBe(55);
 
     // SetTenantContext middleware handle + terminate
-    $tenantMiddleware = new SetTenantContext();
+    $tenantMiddleware = new SetTenantContext;
     $request = Request::create('/api/items', 'GET');
     $response = $tenantMiddleware->handle($request, static fn (Request $r): Response => new Response('ok'));
     expect($response->getContent())->toBe('ok');
@@ -64,9 +64,9 @@ it('covers TenancyServiceProvider, TenantContext, middleware, listeners, jobs, a
     expect(TenantContext::currentId())->toBeNull();
 
     // SetPermissionsTeamContext middleware handle + terminate
-    $permMiddleware = new SetPermissionsTeamContext();
+    $permMiddleware = new SetPermissionsTeamContext;
     $requestWithUser = Request::create('/api/items', 'GET');
-    $requestWithUser->setUserResolver(static fn () => $teamUser);
+    $requestWithUser->setUserResolver(static fn (): object => $teamUser);
     $permResponse = $permMiddleware->handle($requestWithUser, static fn (Request $r): Response => new Response('ok'));
     expect($permResponse->getContent())->toBe('ok')
         ->and(app(PermissionRegistrar::class)->getPermissionsTeamId())->toBe(55);
@@ -74,8 +74,8 @@ it('covers TenancyServiceProvider, TenantContext, middleware, listeners, jobs, a
     expect(app(PermissionRegistrar::class)->getPermissionsTeamId())->toBeNull();
 
     // SwitchTeam listener handles TenantSet and ignores unrelated events
-    $listener = new SwitchTeam();
-    $listener->handle(new stdClass());
+    $listener = new SwitchTeam;
+    $listener->handle(new stdClass);
     expect(app(PermissionRegistrar::class)->getPermissionsTeamId())->toBeNull();
 
     $listener->handle(new TenantSet($teamModel, $teamUser));
@@ -84,7 +84,7 @@ it('covers TenancyServiceProvider, TenantContext, middleware, listeners, jobs, a
 
     // TenantAware + RestoreTenantContext
     TenantContext::set(88);
-    $job = new class()
+    $job = new class
     {
         use TenantAware;
 
@@ -98,7 +98,7 @@ it('covers TenancyServiceProvider, TenantContext, middleware, listeners, jobs, a
 
     TenantContext::clear();
     $seenDuringJob = null;
-    (new RestoreTenantContext())->handle($job, function () use (&$seenDuringJob): string {
+    (new RestoreTenantContext)->handle($job, function () use (&$seenDuringJob): string {
         $seenDuringJob = TenantContext::currentId();
 
         return 'done';
@@ -115,7 +115,7 @@ it('covers TenancyServiceProvider, TenantContext, middleware, listeners, jobs, a
     });
 
     try {
-        $itemClass = new class() extends Model
+        $itemClass = new class extends Model
         {
             use IsTenantModel;
 

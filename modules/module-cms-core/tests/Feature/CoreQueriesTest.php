@@ -6,7 +6,7 @@ use Liberu\Cms\Core\Actions\CoreMutationService;
 use Liberu\Cms\Core\Models\Site;
 use Liberu\Cms\Core\Queries\CoreQueryService;
 
-it('queries the owned site graph with search pagination and environment isolation', function () {
+it('queries the owned site graph with search pagination and environment isolation', function (): void {
     $actions = app(CoreMutationService::class);
     $queries = app(CoreQueryService::class);
     $site = $actions->createSite(['key' => 'docs', 'name' => 'Documentation']);
@@ -35,7 +35,7 @@ it('queries the owned site graph with search pagination and environment isolatio
         ->and(fn () => $queries->channels('missing'))->toThrow(ModelNotFoundException::class);
 });
 
-it('updates and deletes records through the owning mutation boundary', function () {
+it('updates and deletes records through the owning mutation boundary', function (): void {
     $actions = app(CoreMutationService::class);
     $site = $actions->createSite(['key' => 'docs', 'name' => 'Docs']);
     $actions->updateSite($site, ['name' => 'Updated', 'unexpected' => 'ignored']);
@@ -48,7 +48,7 @@ it('updates and deletes records through the owning mutation boundary', function 
     expect(Site::count())->toBe(0);
 });
 
-it('rejects invalid setting keys and channel identities and accepts numeric site identities', function () {
+it('rejects invalid setting keys and channel identities and accepts numeric site identities', function (): void {
     $actions = app(CoreMutationService::class);
     $site = $actions->createSite(['key' => 'docs', 'name' => 'Docs']);
     expect($actions->createChannel($site->id, ['key' => 'web', 'name' => 'Web'])->site_id)->toBe($site->id)

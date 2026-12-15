@@ -26,7 +26,13 @@ jobs:
           coverage: pcov
 
       - name: Install dependencies
-        run: composer install --no-interaction --prefer-dist --optimize-autoloader
+        run: composer install --no-interaction --prefer-dist --no-scripts
+
+      - name: Restore tracked module sources
+        run: |
+          git restore --source=HEAD --worktree -- modules themes
+          git clean -fd -- modules themes
+          composer dump-autoload --no-interaction --optimize
 
       - name: Copy environment file
         run: cp .env.example .env

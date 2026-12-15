@@ -5,16 +5,16 @@ use Liberu\Cms\Contracts\Tenancy\TenantModelResolverInterface;
 use Liberu\Cms\Core\Models\Site;
 use Liberu\Cms\Core\Tests\Tenant;
 
-it('assigns request tenancy and resolves relationships through the hosts tenant model contract', function () {
+it('assigns request tenancy and resolves relationships through the hosts tenant model contract', function (): void {
     $tenant = Tenant::create([]);
     $other = Tenant::create([]);
     Site::create(['key' => 'other', 'name' => 'Other', 'team_id' => $other->id]);
     $context = app(TenantContextInterface::class);
-    app()->instance(TenantModelResolverInterface::class, new class($context) implements TenantModelResolverInterface
+    app()->instance(TenantModelResolverInterface::class, new readonly class($context) implements TenantModelResolverInterface
     {
         public function __construct(private TenantContextInterface $context) {}
 
-        public function tenantModel(): ?string
+        public function tenantModel(): string
         {
             return Tenant::class;
         }

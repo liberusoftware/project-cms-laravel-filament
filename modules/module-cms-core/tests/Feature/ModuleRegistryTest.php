@@ -5,7 +5,7 @@ declare(strict_types=1);
 use Liberu\Cms\Core\Module\ModuleRegistry;
 
 it('registers and resolves modules by key', function (): void {
-    $registry = new ModuleRegistry();
+    $registry = new ModuleRegistry;
     $module = fakeModule('pages');
 
     $registry->register($module);
@@ -16,11 +16,11 @@ it('registers and resolves modules by key', function (): void {
 });
 
 it('returns null for unknown modules', function (): void {
-    expect((new ModuleRegistry())->get('ghost'))->toBeNull();
+    expect((new ModuleRegistry)->get('ghost'))->toBeNull();
 });
 
 it('is idempotent so re-registration replaces rather than duplicates', function (): void {
-    $registry = new ModuleRegistry();
+    $registry = new ModuleRegistry;
 
     $registry->register(fakeModule('pages'));
     $registry->register(fakeModule('pages'));
