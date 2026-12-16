@@ -1761,11 +1761,11 @@
   },
   "liberusoftware/module-cms-site-factory-api": {
     "path": "modules/module-cms-site-factory-api",
-    "reference": "d98173d46452f2b0d8dc02e9b9c5b42b706b411f",
+    "reference": "327a3aa6546f575e09b5ff7e347e0e97e284625c",
     "repository": "https://github.com/liberusoftware/module-cms-site-factory-api",
-    "source_signature": "65f21ad733a41f40fecb06bb9aef1ad315a31b67a9c4daaa018950a854b6f095",
-    "source_tree": "911aceb1a75c29b0583eabf285e73d4ba1735184",
-    "version": "0.1.3"
+    "source_signature": "815f0e1bafbdc09ea60bfc4f23ce0c244c456b3ff240adc337dd1a61fe24fdc7",
+    "source_tree": "e4bccebb19d3c93ec466000ae08b8d98c2bf965d",
+    "version": "0.1.4"
   },
   "liberusoftware/module-cms-site-factory-filament": {
     "path": "modules/module-cms-site-factory-filament",
