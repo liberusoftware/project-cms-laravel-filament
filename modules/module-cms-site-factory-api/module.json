@@ -1,7 +1,7 @@
 {
   "name": "module-cms-site-factory-api",
   "package": "liberusoftware/module-cms-site-factory-api",
-  "version": "0.1.1",
+  "version": "0.1.4",
   "layers": [
     "api"
   ],
