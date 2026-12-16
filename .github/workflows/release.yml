@@ -47,7 +47,13 @@ jobs:
           coverage: xdebug
 
       - name: Install locked dependencies
-        run: composer install --no-interaction --prefer-dist --optimize-autoloader
+        run: composer install --no-interaction --prefer-dist --no-scripts
+
+      - name: Restore repository-owned package sources
+        run: |
+          git restore --source=HEAD --worktree -- modules
+          git clean -fd -- modules
+          composer dump-autoload --no-interaction --optimize
 
       - name: Verify installed module sources are reproducible
         # The application intentionally keeps package sources under modules/;
