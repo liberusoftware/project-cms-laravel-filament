@@ -24,7 +24,7 @@ it('reasserts tenant isolation after a query extension removes global scopes', f
     app(HookBusInterface::class)->listen(ContentQueryFilter::class, function (ContentQueryFilter $filter): void {
         $filter->query->withoutGlobalScopes();
     });
-    $repository = new class
+    $repository = new class()
     {
         use FiltersContentQueries;
 
@@ -75,7 +75,7 @@ it('embeds media through its public contract and keeps missing images nullable',
 });
 
 it('denies resource access without an authority and maps every action to its owned permission', function (): void {
-    $resource = new class
+    $resource = new class()
     {
         use AuthorizesWithPermissions;
 
@@ -90,7 +90,7 @@ it('denies resource access without an authority and maps every action to its own
         $access->shouldReceive('can')->with('sites.'.$ability)->andReturn($allowed);
     }
     app()->instance(AccessControlInterface::class, $access);
-    $site = new Site;
+    $site = new Site();
     expect($resource::canViewAny())->toBeTrue()->and($resource::canView($site))->toBeTrue()
         ->and($resource::canCreate())->toBeFalse()->and($resource::canEdit($site))->toBeFalse()
         ->and($resource::canDelete($site))->toBeFalse()->and($resource::canDeleteAny())->toBeFalse();
@@ -101,7 +101,7 @@ it('removes mass assignable workflow state and authorizes transitions through th
     $workflow->shouldReceive('canTransition')->with(WorkflowState::Draft, WorkflowState::Review)->once()->andReturnTrue();
     $workflow->shouldReceive('canTransition')->with(WorkflowState::Review, WorkflowState::Published)->once()->andReturnFalse();
     app()->instance(WorkflowInterface::class, $workflow);
-    $consumer = new class
+    $consumer = new class()
     {
         use WritesWorkflowContent;
 

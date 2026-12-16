@@ -30,8 +30,8 @@ jobs:
 
       - name: Restore tracked module sources
         run: |
-          git restore --source=HEAD --worktree -- modules themes
-          git clean -fd -- modules themes
+          git restore --source=HEAD --worktree -- modules
+          git clean -fd -- modules
           composer dump-autoload --no-interaction --optimize
 
       - name: Copy environment file

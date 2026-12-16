@@ -78,7 +78,7 @@ it('requires write abilities and validates provisioning input before creating re
 });
 
 it('rejects an invalid custom validation result before provisioning', function (): void {
-    $request = new class extends Request
+    $request = new class() extends Request
     {
         public function validate(array $rules, ...$params): mixed
         {

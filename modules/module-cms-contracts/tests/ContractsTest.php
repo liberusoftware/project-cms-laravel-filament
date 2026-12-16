@@ -54,9 +54,9 @@ it('preserves API delivery search and sitemap descriptors', function (): void {
 });
 
 it('lets extension filters change their payload while preserving their routing context', function (): void {
-    $component = new stdClass;
+    $component = new stdClass();
     $form = new AdminFormSchemaFilter([$component], 'pages');
-    $form->components[] = new stdClass;
+    $form->components[] = new stdClass();
     $api = new ApiResourceFilter(['title' => 'Original'], $component);
     $api->data['title'] = 'Extended';
     $block = new BlockRenderFilter('<p>Text</p>', 'text', ['text' => 'Text']);

@@ -1,6 +1,10 @@
 {
     "preset": "laravel",
     "exclude": [
-        "modules/tenancy"
+        "modules/module-cms-contracts",
+        "modules/module-cms-core",
+        "modules/module-cms-site-factory-api",
+        "modules/tenancy",
+        "modules/users-roles"
     ]
 }

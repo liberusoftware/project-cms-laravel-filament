@@ -82,4 +82,4 @@ jobs:
           test "$(git rev-parse HEAD)" = "$(git rev-list -n 1 "$TAG")"
           git fetch origin main --quiet
           git merge-base --is-ancestor "$TAG" origin/main
-          gh release create "$TAG" --verify-tag --generate-notes --title "$TAG"
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --verify-tag --generate-notes --title "$TAG"

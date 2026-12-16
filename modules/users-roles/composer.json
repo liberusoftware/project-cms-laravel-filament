@@ -17,14 +17,14 @@
       "Liberu\\Foundation\\UsersRoles\\": "src/"
     }
   },
+  "autoload-dev": {
+    "psr-4": {
+      "Liberu\\Foundation\\UsersRoles\\Tests\\": "tests/"
+    }
+  },
   "extra": {
     "liberu": {
       "name": "users-roles"
-    },
-    "laravel": {
-      "providers": [
-        "Liberu\\Foundation\\UsersRoles\\UsersRolesServiceProvider"
-      ]
     }
   },
   "config": {

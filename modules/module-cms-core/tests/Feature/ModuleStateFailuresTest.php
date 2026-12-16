@@ -20,7 +20,7 @@ it('keeps bootstrap defaults safe before the module state table exists', functio
 it('falls back when a connection is unavailable or not a database connection', function (bool $throws): void {
     $resolver = Mockery::mock(ConnectionResolverInterface::class);
     $expectation = $resolver->shouldReceive('connection');
-    $throws ? $expectation->andThrow(new RuntimeException('Connection unavailable')) : $expectation->andReturn(new stdClass);
+    $throws ? $expectation->andThrow(new RuntimeException('Connection unavailable')) : $expectation->andReturn(new stdClass());
     $repository = new DatabaseModuleStateRepository($resolver);
     expect($repository->isEnabled('fixture', false))->toBeFalse();
     $repository->setEnabled('fixture', true);

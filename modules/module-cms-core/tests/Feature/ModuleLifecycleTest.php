@@ -31,7 +31,7 @@ it('keeps registered modules inert when disabled and loads their assets when ena
 
         public function module(): AbstractModule
         {
-            return new class extends AbstractModule
+            return new class() extends AbstractModule
             {
                 public function key(): string
                 {
@@ -104,7 +104,7 @@ it('deduplicates dependency declarations and restores forgotten state defaults',
     $state = new ArrayModuleStateRepository(['child' => false]);
     $state->forget('child');
     expect($state->isEnabled('child', true))->toBeTrue();
-    $resolver = new NullTenantResolver;
+    $resolver = new NullTenantResolver();
     expect($resolver->tenantModel())->toBeNull()->and($resolver->currentTenantId())->toBeNull();
 });
 

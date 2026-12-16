@@ -7,6 +7,7 @@ use App\Providers\FortifyServiceProvider;
 use App\Providers\HorizonServiceProvider;
 use App\Providers\JetstreamServiceProvider;
 use App\Providers\SocialstreamServiceProvider;
+use Liberu\Foundation\UsersRoles\UsersRolesServiceProvider;
 
 return [
     AppServiceProvider::class,
@@ -16,4 +17,5 @@ return [
     HorizonServiceProvider::class,
     JetstreamServiceProvider::class,
     SocialstreamServiceProvider::class,
+    UsersRolesServiceProvider::class,
 ];

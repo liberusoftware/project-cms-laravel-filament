@@ -16,7 +16,7 @@ it('loads migrations via DatabaseServiceProvider and registers UserPolicy via Us
     $dbProvider = new DatabaseServiceProvider(app());
     $dbProvider->boot();
 
-    $customUserClass = new class extends AuthUser {};
+    $customUserClass = new class() extends AuthUser {};
     config()->set('auth.providers.users.model', $customUserClass::class);
 
     $provider = new UsersRolesServiceProvider(app());
@@ -42,9 +42,9 @@ it('builds user attributes and unverified state with UserFactory', function (): 
 });
 
 it('delegates all UserPolicy abilities to user permissions', function (): void {
-    $policy = new UserPolicy;
+    $policy = new UserPolicy();
 
-    $allowed = new class extends AuthUser
+    $allowed = new class() extends AuthUser
     {
         public array $checked = [];
 
@@ -97,7 +97,7 @@ it('checks roles across teams via HasUserRoles and UserRoleLookup', function ():
 
     $roleId = app('db')->table('coverage_roles')->insertGetId(['name' => 'super_admin']);
 
-    $user = (new User)->forceFill(['id' => 99]);
+    $user = (new User())->forceFill(['id' => 99]);
 
     expect($user->isSuperAdmin())->toBeFalse();
 

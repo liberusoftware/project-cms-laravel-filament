@@ -52,7 +52,7 @@ function fakeModule(string $key, array $dependencies = [], bool $foundational = 
  */
 function makeManager(array $modules, array $state = [], bool $enabledByDefault = true, array $forcedDisabled = []): array
 {
-    $registry = new ModuleRegistry;
+    $registry = new ModuleRegistry();
 
     foreach ($modules as $module) {
         $registry->register($module);
