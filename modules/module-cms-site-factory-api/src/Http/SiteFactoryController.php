@@ -141,6 +141,7 @@ final class SiteFactoryController
      */
     private function validated(Request $request, array $rules): array
     {
+        /** @var mixed $data */
         $data = $request->validate($rules);
         if (! is_array($data)) {
             throw new \UnexpectedValueException('Validation did not return an array.');
