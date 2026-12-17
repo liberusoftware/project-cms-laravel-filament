@@ -403,9 +403,9 @@
     },
     "minimum-stability": "dev",
     "prefer-stable": true,
-    "homepage": "https://github.com/liberusoftware/project-cms-laravel-filament",
+    "homepage": "https://github.com/liberusoftware/project-cms-laravel-php-filament",
     "support": {
-        "issues": "https://github.com/liberusoftware/project-cms-laravel-filament/issues",
-        "source": "https://github.com/liberusoftware/project-cms-laravel-filament"
+        "issues": "https://github.com/liberusoftware/project-cms-laravel-php-filament/issues",
+        "source": "https://github.com/liberusoftware/project-cms-laravel-php-filament"
     }
 }
